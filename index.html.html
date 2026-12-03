@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🎄 2026 홍콩 가족 크리스마스 여행 플래너 (12.05 - 12.08)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --xmas-red: #B8292F;
+    --xmas-red-light: #FDF2F2;
+    --xmas-green: #1B4D3E;
+    --xmas-green-light: #EFF6F3;
+    --xmas-gold: #C59B27;
+    --xmas-gold-light: #FBF7EC;
+    --bg-cream: #FAF8F5;
+    --card-bg: #FFFFFF;
+    --text-main: #1F2421;
+    --text-sub: #5A625E;
+    --border-color: #E6E2DA;
+    --shadow: 0 4px 14px rgba(27, 77, 62, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    line-height: 1.55;
+    padding-bottom: 90px;
+  }
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--xmas-green) 0%, #143A2E 100%);
+    color: #fff;
+    padding: 18px 18px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .badge-xmas {
+    background: var(--xmas-red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+  .reset-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  header h1 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .header-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    margin-top: 4px;
+  }
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 101;
+    scrollbar-width: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 64px;
+    padding: 13px 6px;
+    border: none;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sub);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    color: var(--xmas-red);
+    border-bottom-color: var(--xmas-red);
+    background: var(--xmas-red-light);
+  }
+  /* Container */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 14px;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Sections */
+  .card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--xmas-green);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .info-box {
+    background: var(--bg-cream);
+    padding: 10px 12px;
+    border-radius: 10px;
+    border-left: 3px solid var(--xmas-gold);
+  }
+  .info-label { font-size: 11px; color: var(--text-sub); font-weight: 600; }
+  .info-val { font-weight: 700; margin-top: 2px; font-size: 13px; }
+
+  /* Route Optimization Banner */
+  .tip-banner {
+    background: var(--xmas-gold-light);
+    border: 1px solid #EAD8A4;
+    border-radius: 12px;
+    padding: 13px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .tip-banner strong { color: #8A680E; display: block; margin-bottom: 4px; }
+  .tip-banner ul { padding-left: 18px; color: #4A3E1D; }
+  .tip-banner li { margin-bottom: 4px; }
+
+  /* Timeline Item */
+  .day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .day-title { font-size: 17px; font-weight: 700; color: var(--xmas-green); }
+  .add-item-btn {
+    background: var(--xmas-green);
+    color: #fff;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .schedule-item {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .schedule-item.type-move { border-left: 4px solid #4A7C59; background: #FAFDFB; }
+  .schedule-item.type-spot { border-left: 4px solid var(--xmas-red); }
+  .schedule-item.type-food { border-left: 4px solid var(--xmas-gold); }
+  .schedule-item.type-shop { border-left: 4px solid #8E44AD; }
+
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .time-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--xmas-red);
+    background: var(--xmas-red-light);
+    padding: 2px 8px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  .type-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-left: 4px;
+  }
+  .tag-move { background: #E3F1E8; color: #1E5631; }
+  .tag-spot { background: #FDECEC; color: #A61C22; }
+  .tag-food { background: #FDF3D7; color: #8A6508; }
+  .tag-shop { background: #F3E8FF; color: #6B21A8; }
+
+  .item-actions {
+    display: flex;
+    gap: 4px;
+  }
+  .icon-btn {
+    background: var(--bg-cream);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--text-sub);
+  }
+  .icon-btn:hover { background: #EFECE6; }
+
+  .place-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 4px 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1A73E8;
+    background: #E8F0FE;
+    padding: 3px 8px;
+    border-radius: 12px;
+    text-decoration: none;
+  }
+  .item-desc {
+    font-size: 13px;
+    color: #333;
+    margin-top: 6px;
+    white-space: pre-line;
+  }
+  .item-detail-box {
+    background: var(--bg-cream);
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--text-main);
+    white-space: pre-line;
+  }
+  .cost-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--xmas-green);
+    background: var(--xmas-green-light);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+
+  /* Summary Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th, td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--xmas-green-light);
+    color: var(--xmas-green);
+    font-weight: 700;
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Expense Summary */
+  .expense-total-box {
+    background: linear-gradient(135deg, var(--xmas-red) 0%, #961E23 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .expense-total-box .label { font-size: 12px; opacity: 0.9; }
+  .expense-total-box .amount { font-size: 24px; font-weight: 700; margin: 4px 0; }
+  .expense-total-box .sub { font-size: 12px; opacity: 0.85; }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
+    padding: 20px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal h3 { font-size: 16px; color: var(--xmas-green); margin-bottom: 14px; }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--text-sub); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .modal-btns { display: flex; gap: 8px; margin-top: 16px; }
+  .btn-cancel { flex: 1; padding: 10px; border: 1px solid var(--border-color); background: #fff; border-radius: 8px; font-weight: 600; cursor: pointer; }
+  .btn-save { flex: 1; padding: 10px; border: none; background: var(--xmas-red); color: #fff; border-radius: 8px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <span class="badge-xmas">🎄 CHRISTMAS IN HONG KONG</span>
+    <button type="button" class="reset-btn" id="btn-reset">초기화</button>
+  </div>
+  <h1>홍콩 3박 4일 가족 여행 플래너</h1>
+  <div class="header-meta">12.05(토) ~ 12.08(화) · 4인 가족 (부모 + 고3딸 + 초6아들)</div>
+</header>
+
+<nav class="nav-tabs" id="nav-tabs">
+  <button type="button" class="tab-btn active" data-tab="summary">전체요약</button>
+  <button type="button" class="tab-btn" data-tab="day1">1일차</button>
+  <button type="button" class="tab-btn" data-tab="day2">2일차</button>
+  <button type="button" class="tab-btn" data-tab="day3">3일차</button>
+  <button type="button" class="tab-btn" data-tab="day4">4일차</button>
+  <button type="button" class="tab-btn" data-tab="budget">경비정산</button>
+</nav>
+
+<div class="container">
+  <!-- TAB 0: SUMMARY -->
+  <div id="tab-summary" class="tab-content active">
+    <div class="card">
+      <div class="card-title">✈️ 항공 및 숙소 기본 정보</div>
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">출국 (12/05 토)</div>
+          <div class="info-val">CX417 · 10:00 인천 T1<br>→ 13:30 홍콩 T1 도착</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">귀국 (12/08 화)</div>
+          <div class="info-val">CX416 · 16:50 홍콩 T1<br>→ 21:25 인천 T1 도착</div>
+        </div>
+        <div class="info-box" style="grid-column: span 2;">
+          <div class="info-label">숙소 (3박 연박 · 셩완/센트럴 경계)</div>
+          <div class="info-val">
+            버터플라이 온 웰링턴 (Butterfly on Wellington)
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Butterfly+on+Wellington+Boutique+Hotel+Central+Hong+Kong" target="_blank">📍 구글맵</a>
+          </div>
+          <div style="font-size:12px; color:var(--text-sub); margin-top:4px;">주소: 122 Wellington Street, Central (MTR 셩완역 E2출구 도보 4분 / 센트럴역 D2출구 도보 7분)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-banner">
+      <strong>🧭 동선 최적화 & 일정 조정 제안 (4인 가족 기준)</strong>
+      <ul>
+        <li><b>1일차(12/05) 동선 재정렬:</b> 오후 1시 반 도착 후 체크인(15:30경)을 마치고 언덕 위아래로 헛걸음하지 않도록 <b>[숙소 → 만모사원 & 캣스트리트 → 할리우드 로드 → PMQ → 타이청/란퐁유엔 → 미드레벨 에스컬레이터 → 타이쿤 → 침차이키 → 센트럴 마켓 → 스태츄 스퀘어 크리스마스 타운 → 스테이크 저녁]</b> 순으로 위에서 아래로 내려오는 내리막 코스로 최적화했습니다.</li>
+        <li><b>1일차 '자미아 마스지드 모스크' 제외 권장:</b> 미드레벨 상단 주택가에 위치한 이슬람 사원으로 오후 늦게는 외부 관람만 가능하고 오르막 체력 소모가 큽니다. 대신 바로 인접한 <b>타이쿤 & 크리스마스 타운</b>에 집중하는 것이 좋습니다. (필요시 '+ 일정 추가'로 복원 가능)</li>
+        <li><b>제니베이커리(제니쿠키) 최적 쇼핑 타이밍:</b> 숙소에서 도보 5분 거리인 <b>제니베이커리 셩완점(15 Wing Wo St)</b>을 <b>4일차 오전 09:45 오픈런</b>으로 배치했습니다. 구매 후 바로 숙소에 짐을 두고 가볍게 빅토리아 피크로 이동할 수 있습니다. (※ 현금 결제만 가능!)</li>
+        <li><b>3일차 야간 동선 정리:</b> <b>[몽콕 → 빅버스 나이트투어(18:15 또는 19:00 침사추이 출발) → 20:00 침사추이 라이트쇼 관람 → 템플스트리트 야시장]</b> 순으로 변경했습니다. 빅버스 나이트투어가 20시 라이트쇼 시간에 맞춰 침사추이 해변에 내려주므로, 라이트쇼를 먼저 보고 야시장으로 이동하는 것이 훨씬 매끄럽습니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📅 일자별 핵심 요약표</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">일자</th>
+            <th>최적화 핵심 동선</th>
+            <th style="width:28%;">주요 먹거리</th>
+          </tr>
+        </thead>
+        <tbody id="summary-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 1~4: DAILY SCHEDULES -->
+  <div id="tab-day1" class="tab-content"></div>
+  <div id="tab-day2" class="tab-content"></div>
+  <div id="tab-day3" class="tab-content"></div>
+  <div id="tab-day4" class="tab-content"></div>
+
+  <!-- TAB 5: BUDGET -->
+  <div id="tab-budget" class="tab-content">
+    <div class="expense-total-box">
+      <div class="label">4인 가족 예상 현지 교통·입장·식비 합계 (항공·숙박 제외)</div>
+      <div class="amount" id="total-hkd">HK$ 0</div>
+      <div class="sub" id="total-krw">약 0원 (환율 1 HKD = 180원 기준 · 일정 수정 시 자동 계산)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💳 일자별 예상 경비 내역 (4인 합산 기준)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>일자</th>
+            <th>항목</th>
+            <th class="num">예상비용(HKD)</th>
+          </tr>
+        </thead>
+        <tbody id="budget-table-body"></tbody>
+      </table>
+      <p style="font-size:11.5px; color:var(--text-sub); margin-top:10px;">
+        * 각 일자 탭에서 일정을 추가하거나 비용을 수정하면 경비 정산 탭에 실시간 반영됩니다.<br>
+        * 초6 아들은 만 11세 이하이므로 MTR·케이블카·피크트램 등에서 <b>아동(Child) 요금</b> 적용이 가능합니다.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT / ADD MODAL -->
+<div class="modal-backdrop" id="edit-modal">
+  <div class="modal">
+    <h3 id="modal-title">일정 추가 / 수정</h3>
+    <input type="hidden" id="edit-day">
+    <input type="hidden" id="edit-index">
+    <div class="form-group">
+      <label>시간대 (예: 15:30 ~ 16:10)</label>
+      <input type="text" id="field-time" placeholder="10:00 ~ 11:00">
+    </div>
+    <div class="form-group">
+      <label>구분</label>
+      <select id="field-type">
+        <option value="spot">관광/명소</option>
+        <option value="food">식사/카페</option>
+        <option value="move">이동/교통</option>
+        <option value="shop">쇼핑/기념품</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>장소명 / 이동구간</label>
+      <input type="text" id="field-title" placeholder="장소 이름을 입력하세요">
+    </div>
+    <div class="form-group">
+      <label>구글맵 검색 키워드 (링크 자동 연동)</label>
+      <input type="text" id="field-map" placeholder="예: Man Mo Temple Hong Kong">
+    </div>
+    <div class="form-group">
+      <label>특장점 및 볼거리 / 추천 메뉴 (평점 포함)</label>
+      <textarea id="field-desc" rows="3" placeholder="봐야 할 것, 체험 포인트, 추천 음식 등"></textarea>
+    </div>
+    <div class="form-group">
+      <label>교통/상세 안내 (승하차 위치 등)</label>
+      <textarea id="field-detail" rows="2" placeholder="출구 번호, 버스 노선, 도보 소요시간 등"></textarea>
+    </div>
+    <div class="form-group">
+      <label>4인 예상 비용 (HKD 숫자만 입력)</label>
+      <input type="number" id="field-cost" placeholder="0">
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn-cancel" id="btn-modal-cancel">취소</button>
+      <button type="button" class="btn-save" id="btn-modal-save">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const EXCHANGE_RATE = 180; // 1 HKD ≈ 180 KRW
+
+const defaultData = {
+  day1: {
+    label: "1일차 · 12월 05일 (토)",
+    subtitle: "공항 도착 → 센트럴·소호 헤리티지 & 크리스마스 야경",
+    items: [
+      {
+        time: "13:30 ~ 15:20",
+        type: "move",
+        title: "홍콩 국제공항 도착 → 버터플라이 온 웰링턴 체크인",
+        mapQuery: "Butterfly on Wellington Boutique Hotel Central Hong Kong",
+        desc: "입국심사 및 수하물 수령(약 45분) 후 공항철도(AEL)와 택시를 조합해 가장 빠르고 편하게 호텔로 이동합니다.",
+        detail: "① 승차: 공항 T1 입국장 정면 AEL(Airport Express) 탑승장 → '홍콩역(Hong Kong Station)' 하차 (약 24분 소요)\n② 환승: 홍콩역 B1 또는 C출구 택시 승강장에서 일반 택시 탑승 → 호텔 앞 하차 (약 5분 소요, 캐리어 4인 이동 최적)\n③ AEL 4인 그룹권(공항 고객센터 구매) HK$280 + 택시 약 HK$35",
+        cost: 315
+      },
+      {
+        time: "15:30 ~ 16:15",
+        type: "spot",
+        title: "만모사원 (Man Mo Temple) & 캣스트리트 (Cat Street)",
+        mapQuery: "Man Mo Temple Hong Kong",
+        desc: "1847년 건립된 홍콩에서 가장 오래된 도교 사원으로 천장에 매달린 대형 소용돌이 향(선향)이 장관입니다. 바로 옆 캣스트리트(어퍼 라스카 로우)에서 빈티지 골동품과 기념품 구경!",
+        detail: "이동: 호텔에서 도보 약 8분 (웰링턴 스트리트 → 할리우드 로드 방향 오르막)",
+        cost: 0
+      },
+      {
+        time: "16:15 ~ 17:00",
+        type: "spot",
+        title: "할리우드 로드 (Hollywood Road) & PMQ",
+        mapQuery: "PMQ Hong Kong",
+        desc: "동서양 갤러리와 감각적인 벽화가 어우러진 할리우드 로드를 따라 걷다, 옛 경찰 기혼자 숙소를 개조한 복합문화공간 PMQ에서 로컬 디자이너 숍과 크리스마스 장식을 구경합니다.",
+        detail: "이동: 캣스트리트에서 할리우드 로드 따라 도보 4분",
+        cost: 0
+      },
+      {
+        time: "17:00 ~ 17:40",
+        type: "food",
+        title: "간식 타임: 타이청 베이커리 본점 & 란퐁유엔",
+        mapQuery: "Tai Cheong Bakery Central Hong Kong",
+        desc: "★ 타이청 베이커리 본점 (구글 ★4.1): 갓 구운 촉촉한 쿠키 도우 에그타르트(HK$12/개) 테이크아웃\n★ 란퐁유엔 본점 (구글 ★4.0): 스타킹 밀크티의 원조! 진한 홍콩식 밀크티 & 프렌치토스트 (대기 길면 포장 추천)",
+        detail: "이동: PMQ에서 린드허스트 테라스(Lyndhurst Terrace) 방면 도보 5분",
+        cost: 160
+      },
+      {
+        time: "17:40 ~ 18:30",
+        type: "spot",
+        title: "미드레벨 에스컬레이터 & 타이쿤 (Tai Kwun)",
+        mapQuery: "Tai Kwun Hong Kong",
+        desc: "영화 <중경삼림>의 배경인 세계 최장 옥외 에스컬레이터를 짧게 체험한 뒤, 옛 중앙경찰서와 감옥을 복원한 복합문화예술공간 타이쿤에서 붉은 벽돌 건축물과 대형 크리스마스 트리를 감상합니다.",
+        detail: "이동: 란퐁유엔에서 도보 3분 (타이쿤 야간 조명이 점등되는 골든타임 방문 추천)",
+        cost: 0
+      },
+      {
+        time: "18:35 ~ 19:20",
+        type: "food",
+        title: "가벼운 식사: 침차이키 (Tsim Chai Kee) 완탕면",
+        mapQuery: "Tsim Chai Kee Noodle Central",
+        desc: "★ 침차이키 센트럴 본점 (구글 ★4.1 / 미쉐린 빕구르망): 탱글탱글한 통새우 완탕과 쫄깃한 에그누들! 호텔 바로 맞은편(98 Wellington St)에 위치해 동선이 완벽합니다.",
+        detail: "추천메뉴: 킹프론 완탕면(HK$42), 2토핑 국수(HK$48) · 회전율이 매우 빨라 금방 입장 가능",
+        cost: 200
+      },
+      {
+        time: "19:25 ~ 20:10",
+        type: "spot",
+        title: "센트럴 마켓 & 스태츄 스퀘어 가든 크리스마스 타운",
+        mapQuery: "Statue Square Central Hong Kong",
+        desc: "리뉴얼된 80년 역사의 바우하우스 건물 '센트럴 마켓'을 가로질러 홍콩 겨울 축제의 하이라이트인 '스태츄 스퀘어 크리스마스 타운'에서 초대형 크리스마스 트리와 야경을 즐깁니다.",
+        detail: "이동: 침차이키 → 센트럴 마켓(도보 4분) → 육교 연결통로 이용해 스태츄 스퀘어 도보 6분",
+        cost: 0
+      },
+      {
+        time: "20:15 ~ 21:45",
+        type: "food",
+        title: "저녁 만찬: 페더 앤 본 (Feather & Bone) 센트럴점 & 숙소 복귀",
+        mapQuery: "Feather & Bone Gage Street Central",
+        desc: "★ 페더 앤 본 Gage Street점 (구글 ★4.4): 정육점 겸 다이닝 레스토랑으로 원하는 숙성 스테이크 부위를 직접 골라 구워 먹는 곳! 아이들도 좋아하는 립아이 스테이크와 버거가 일품입니다.",
+        detail: "이동: 스태츄 스퀘어에서 도보 9분 / 식사 후 호텔까지 도보 2분 (초근접 복귀)",
+        cost: 1200
+      }
+    ]
+  },
+  day2: {
+    label: "2일차 · 12월 06일 (일)",
+    subtitle: "란타우섬 옹핑360 케이블카 · 천단대불 · 타이오 수상마을 · 훠궈",
+    items: [
+      {
+        time: "08:30 ~ 09:20",
+        type: "food",
+        title: "숙소 근처 로컬 아침식사 (차찬텡)",
+        mapQuery: "Tsui Wah Restaurant Wellington Street Central",
+        desc: "★ 취와 레스토랑 웰링턴점 (구글 ★4.0): 호텔 도보 2분 거리의 대표 홍콩식 패밀리 레스토랑. 사테 소고기면, 연유번, 밀크티로 든든하게 아침을 시작합니다.",
+        detail: "이동: 호텔에서 도보 2분 (15-19 Wellington St)",
+        cost: 220
+      },
+      {
+        time: "09:25 ~ 10:15",
+        type: "move",
+        title: "숙소 → 옹핑360 케이블카 터미널 이동",
+        mapQuery: "Ngong Ping 360 Tung Chung Cable Car Terminal",
+        desc: "홍콩섬에서 란타우섬 퉁청(Tung Chung)으로 MTR 퉁청선을 타고 한 번에 이동합니다.",
+        detail: "① 승차: 도보 6분 이동 → MTR '홍콩역(Hong Kong Station)'에서 퉁청선(Tung Chung Line) 탑승\n② 하차: 종점 '퉁청역(Tung Chung Station)' B출구 하차 → 도보 3분 케이블카 터미널 도착 (약 35분 소요)\n③ 교통비: 옥토퍼스 기준 성인 HK$24.3 × 3 + 아동 HK$12.2 ≈ HK$85",
+        cost: 85
+      },
+      {
+        time: "10:15 ~ 12:30",
+        type: "spot",
+        title: "옹핑360 케이블카 & 옹핑 빌리지 · 포린사원 · 천단대불 · 지혜의 길",
+        mapQuery: "Tian Tan Buddha Hong Kong",
+        desc: "바다와 산을 가로지르는 5.7km(약 25분) 파노라마 케이블카 탑승 후 옹핑 빌리지 산책! 268개 계단을 올라 거대한 청동좌불 '천단대불'과 화려한 '포린사원', 거목 기둥에 반야심경이 새겨진 '지혜의 길'까지 둘러봅니다.",
+        detail: "팁: 사전 예매 바우처 이용 시 대기시간 대폭 단축 (스탠다드 왕복 4인 약 HK$1,050 / 크리스탈 캐빈 추천)",
+        cost: 1050
+      },
+      {
+        time: "12:30 ~ 13:30",
+        type: "food",
+        title: "옹핑 빌리지 점심식사",
+        mapQuery: "Ngong Ping Village Hong Kong",
+        desc: "★ 옹핑 가든 레스토랑 또는 포린사원 채식당 (구글 ★4.0~4.2): 케이블카 광장 인근 중식당에서 딤섬과 볶음밥 등으로 간편하게 점심을 해결합니다.",
+        detail: "위치: 옹핑 빌리지 메인 스트리트 내 식당가",
+        cost: 360
+      },
+      {
+        time: "13:40 ~ 16:30",
+        type: "spot",
+        title: "타이오 수상마을 (Tai O Fishing Village) & 보트 체험",
+        mapQuery: "Tai O Fishing Village Hong Kong",
+        desc: "'홍콩의 베니스'라 불리는 전통 수상가옥 어촌 마을! 마을 입구 선착장에서 소형 보트(약 20분 코스)를 타면 수상가옥 사이를 누비며 운 좋게 핑크 돌고래도 만날 수 있습니다. 숯불 에그와플과 망고모찌 간식 필수!",
+        detail: "① 이동: 옹핑 버스 터미널에서 NLB 21번 버스 탑승 → 타이오 종점 하차 (약 20분 소요, 일요일 요금 성인 HK$19.2 / 아동 HK$9.6)\n② 복귀: 타이오에서 NLB 21번 버스 타고 옹핑 복귀 후 케이블카 하산 (또는 NLB 11번 버스로 퉁청역 직행 가능)",
+        cost: 320
+      },
+      {
+        time: "17:00 ~ 18:00",
+        type: "move",
+        title: "퉁청역 → 센트럴 숙소 복귀 및 휴식",
+        mapQuery: "Butterfly on Wellington Boutique Hotel Central Hong Kong",
+        desc: "케이블카 하산 후 퉁청역에서 MTR 퉁청선을 타고 홍콩역으로 복귀합니다.",
+        detail: "승차: MTR 퉁청역 → 홍콩역 하차(약 30분) 후 도보 6분 호텔 복귀 (교통비 약 HK$85)",
+        cost: 85
+      },
+      {
+        time: "19:00 ~ 21:00",
+        type: "food",
+        title: "저녁식사: 센트럴 정통 훠궈 & 숙소 복귀",
+        mapQuery: "The Drunken Pot Central Hong Kong",
+        desc: "★ 더 드렁큰 팟 (The Drunken Pot) 센트럴점 (구글 ★4.3): 문어 모양 어묵과 5가지 육수(사천 마라·토마토·코코넛 치킨 등)를 한 냄비에 즐길 수 있는 감각적인 훠궈 맛집!\n★ 대안: 616 쇠고기 훠궈 전문점 센트럴점 (구글 ★4.2, 가성비 한우급 소고기 부위별 훠궈)",
+        detail: "이동: 호텔에서 도보 5분 (8 Wynyard Street / 카우프만 빌딩) · 식사 후 도보 5분 숙소 복귀",
+        cost: 950
+      }
+    ]
+  },
+  day3: {
+    label: "3일차 · 12월 07일 (월)",
+    subtitle: "구룡반도 로컬 투어 (웡타이신·삼수이포·몽콕) & 빅버스 나이트투어",
+    items: [
+      {
+        time: "09:15 ~ 10:00",
+        type: "move",
+        title: "숙소 → 웡타이신(황대선사) 이동",
+        mapQuery: "Wong Tai Sin Temple Hong Kong",
+        desc: "MTR을 이용해 구룡반도 북동쪽의 대표 도교 사원 웡타이신으로 이동합니다.",
+        detail: "① 승차: 도보 7분 → MTR '센트럴역(Central)' 췬완선(빨간색) 탑승 → '프린스 에드워드역(Prince Edward)'에서 쿤통선(초록색) 환승\n② 하차: '웡타이신역(Wong Tai Sin)' B2출구 하차 즉시 사원 입구 연결 (총 약 32분 소요)\n③ 교통비: 성인 HK$12.8 × 3 + 아동 HK$6.4 ≈ HK$45",
+        cost: 45
+      },
+      {
+        time: "10:00 ~ 11:15",
+        type: "spot",
+        title: "웡타이신 사원 (황대선사 · Wong Tai Sin Temple)",
+        mapQuery: "Wong Tai Sin Temple Hong Kong",
+        desc: "소원을 빌면 무엇이든 이루어진다는 홍콩 최대의 영험한 도교 사원! 대나무 통을 흔들어 점괘를 뽑는 '카우침(求籤)' 체험과 화려한 붉은 기둥, 정원 연못이 인상적입니다.",
+        detail: "입장료 무료 · 향 피우기 및 12지신 동상 포토존 관람",
+        cost: 0
+      },
+      {
+        time: "11:20 ~ 13:30",
+        type: "spot",
+        title: "삼수이포 (Sham Shui Po) 로컬 골목 & 점심식사",
+        mapQuery: "Hop Yik Tai Sham Shui Po",
+        desc: "홍콩의 옛 정취와 원단·전자상가 골목이 살아있는 로컬 성지!\n★ 홉익타이 (Hop Yik Tai, 구글 ★4.2): 미쉐린 빕구르망 선정 쫀득한 쌀국수 롤 '창펀' 맛집\n★ 팀호완 삼수이포 본점 (구글 ★4.1): 세계에서 가장 저렴한 미쉐린 딤섬(차슈바오·하가우)",
+        detail: "이동: MTR 웡타이신역(쿤통선) → 프린스 에드워드역 환승(췬완선) → '삼수이포역(Sham Shui Po)' C2출구 하차 (약 15분 소요, 4인 HK$25)",
+        cost: 300
+      },
+      {
+        time: "13:45 ~ 17:15",
+        type: "spot",
+        title: "몽콕 레이디스 마켓 & 운동화 거리 · 간식 투어",
+        mapQuery: "Ladies Market Mong Kok Hong Kong",
+        desc: "네온사인과 활기가 넘치는 홍콩 쇼핑의 중심지! 퉁초이 스트리트의 '레이디스 마켓' 기념품 구경과 바로 옆 '파윤 스트리트(운동화 거리)' 쇼핑을 즐깁니다.\n★ 추천 간식: 페이종(Fei Jie, 구글 ★4.2) 꼬치구이 / 무이키 콘지(구글 ★4.1)",
+        detail: "이동: MTR 삼수이포역 → '몽콕역(Mong Kok)' E2출구 하차 (2정거장, 약 6분 소요, 4인 HK$18)",
+        cost: 250
+      },
+      {
+        time: "17:20 ~ 19:30",
+        type: "move",
+        title: "침사추이 이동 & 빅버스 나이트투어 (Big Bus Night Tour)",
+        mapQuery: "K11 MUSEA Tsim Sha Tsui Hong Kong",
+        desc: "지붕이 없는 2층 오픈탑 버스를 타고 화려한 네이선 로드의 네온사인과 구룡반도 야경을 360도 파노라마로 달리는 1시간 야경 투어!",
+        detail: "① 몽콕역 → MTR '침사추이역(Tsim Sha Tsui)' 하차 (약 7분, 4인 HK$18)\n② 탑승지: 침사추이 프롬나드 K11 MUSEA 앞 정류장 (18:15 또는 19:00 출발, 출발 15분 전 도착 권장)\n③ 20:00경 침사추이 해변가에 하차하여 라이트쇼 관람과 자연스럽게 연결됩니다.",
+        cost: 950
+      },
+      {
+        time: "20:00 ~ 20:20",
+        type: "spot",
+        title: "침사추이 라이트쇼 (심포니 오브 라이트 · A Symphony of Lights)",
+        mapQuery: "Tsim Sha Tsui Promenade Hong Kong",
+        desc: "매일 저녁 8시 정각! 빅토리아 하버를 사이에 두고 홍콩섬 마천루 40여 개 빌딩에서 쏘아 올리는 레이저와 음악의 멀티미디어 쇼를 감상합니다.",
+        detail: "명당 위치: 침사추이 시계탑 옆 2층 전망 데크 또는 스타의 거리",
+        cost: 0
+      },
+      {
+        time: "20:30 ~ 21:45",
+        type: "food",
+        title: "템플스트리트 야시장 (Temple Street Night Market) & 야식",
+        mapQuery: "Temple Street Night Market Jordan Hong Kong",
+        desc: "영화 속 홍콩 야시장 분위기를 그대로 간직한 곳! 길거리 포장마차 '다이파이동'에서 후추 크랩, 볶음면, 굴전 등을 맛보고 야시장 골목을 구경합니다.\n★ 추천 식당: 템플 스트리트 스파이스 크랩 (구글 ★4.2)",
+        detail: "이동: 침사추이에서 MTR 1정거장('조던역 Jordan' A출구 도보 3분) 또는 네이선 로드 따라 도보 15분",
+        cost: 450
+      },
+      {
+        time: "21:50 ~ 22:25",
+        type: "move",
+        title: "템플스트리트 → 센트럴 숙소 복귀",
+        mapQuery: "Butterfly on Wellington Boutique Hotel Central Hong Kong",
+        desc: "조던역에서 해저터널을 건너는 MTR 췬완선을 타고 환승 없이 한 번에 센트럴로 복귀합니다.",
+        detail: "① 승차: MTR '조던역(Jordan)' 췬완선(센트럴 방면) 탑승 → '센트럴역(Central)' D2출구 하차 (약 10분 소요)\n② 도보 7분 이동 후 호텔 도착 (4인 교통비 약 HK$42)",
+        cost: 42
+      }
+    ]
+  },
+  day4: {
+    label: "4일차 · 12월 08일 (화)",
+    subtitle: "제니쿠키 오픈런 · 빅토리아 피크 트램 · 센트럴 브런치 · 공항 출국",
+    items: [
+      {
+        time: "09:45 ~ 10:30",
+        type: "shop",
+        title: "제니베이커리 (제니쿠키) 셩완점 쇼핑 & 숙소 짐 정리",
+        mapQuery: "Jenny Bakery Sheung Wan Hong Kong",
+        desc: "홍콩 필수 기념품 '마약 쿠키' 제니베이커리! 숙소에서 도보 5분 거리라 오픈 시간(10:00)에 맞춰 4믹스 버터쿠키와 마카다미아 코코아 크리스피를 구매한 뒤 숙소에 짐을 두고 가볍게 출발합니다.",
+        detail: "주소: 15 Wing Wo St, Sheung Wan (도보 5분) · ★중요: 홍콩달러 현금 결제만 가능! 구매 후 호텔 체크아웃 및 짐 보관",
+        cost: 400
+      },
+      {
+        time: "10:35 ~ 11:00",
+        type: "move",
+        title: "숙소 → 피크트램 센트럴 하부 승강장 이동",
+        mapQuery: "Peak Tram Lower Terminus Central Hong Kong",
+        desc: "숙소에서 센트럴 도심을 가로질러 피크트램 탑승장으로 이동합니다. 4인 가족이므로 택시 이용 시 5분 만에 편하게 도착합니다.",
+        detail: "① 택시 이용(추천): 호텔 앞 승차 → 가든 로드(Garden Road) 피크트램 터미널 하차 (약 5분, HK$30)\n② 도보 이용: 센트럴역 J2출구 방면 차터가든 지나 도보 약 15분",
+        cost: 30
+      },
+      {
+        time: "11:00 ~ 13:00",
+        type: "spot",
+        title: "피크트램 탑승 & 빅토리아 피크 (스카이테라스 428 · 루가드 로드)",
+        mapQuery: "The Peak Tower Hong Kong",
+        desc: "경사 27도의 아찔한 각도로 숲속을 오르는 130년 역사의 피크트램 탑승! 해발 428m 스카이테라스 428 전망대와 무료 산책로인 '루가드 로드(Lugard Road)'에서 빅토리아 하버의 낮 파노라마를 만끽합니다.",
+        detail: "요금: 피크트램 왕복 + 스카이테라스 428 결합권 기준 성인 HK$182 / 아동 HK$118 (사전 온라인 예매 시 할인)",
+        cost: 660
+      },
+      {
+        time: "13:10 ~ 14:20",
+        type: "food",
+        title: "센트럴 브런치 & 점심식사",
+        mapQuery: "The Flying Pan Central Hong Kong",
+        desc: "★ 더 플라잉 팬 (The Flying Pan, 구글 ★4.3): 24시간 올데이 브런치 맛집으로 에그 베네딕트, 팬케이크, 오믈렛 등 온 가족 취향에 맞는 브런치를 즐길 수 있습니다.\n★ 대안: 베이킹 & 브런치 명소 'Bakehouse 센트럴점' (구글 ★4.5, 사워도우 에그타르트 포장 추천)",
+        detail: "이동: 피크트램 하산 후 택시 5분 또는 도보 12분 (센트럴 소호/올드 베일리 스트리트 인근)",
+        cost: 480
+      },
+      {
+        time: "14:25 ~ 16:50",
+        type: "move",
+        title: "호텔 짐 수령 → 홍콩 국제공항 이동 및 출국 (CX416)",
+        mapQuery: "Hong Kong International Airport Terminal 1",
+        desc: "16:50 출발 항공편이므로 늦어도 14:50까지는 공항에 도착해 출국 수속과 면세 쇼핑을 여유롭게 진행합니다.",
+        detail: "① 14:25 호텔 체크아웃 짐 수령 후 택시 탑승 → '홍콩역(Hong Kong Station)' 이동 (5분, HK$35)\n② 홍콩역에서 AEL(공항철도) 탑승 → 공항 T1 도착 (24분 소요, 4인 그룹권 HK$280)\n③ 16:50 CX416 탑승 → 21:25 인천공항 1터미널 도착!",
+        cost: 315
+      }
+    ]
+  }
+};
+
+let tripData;
+try {
+  const saved = localStorage.getItem('hk_xmas_trip_2026_v2');
+  tripData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultData));
+} catch (e) {
+  tripData = JSON.parse(JSON.stringify(defaultData));
+}
+
+function saveToStorage() {
+  try {
+    localStorage.setItem('hk_xmas_trip_2026_v2', JSON.stringify(tripData));
+  } catch (e) {}
+}
+
+function resetData() {
+  if (confirm('모든 일정을 처음 추천 일정으로 초기화할까요?')) {
+    tripData = JSON.parse(JSON.stringify(defaultData));
+    saveToStorage();
+    renderAll();
+  }
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  document.querySelectorAll('.tab-btn').forEach(function(el) {
+    el.classList.remove('active');
+    if (el.getAttribute('data-tab') === tabId) {
+      el.classList.add('active');
+    }
+  });
+  const target = document.getElementById('tab-' + tabId);
+  if (target) {
+    target.classList.add('active');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getTypeLabel(type) {
+  const map = {
+    move: ['이동/교통', 'tag-move'],
+    spot: ['관광/명소', 'tag-spot'],
+    food: ['식사/카페', 'tag-food'],
+    shop: ['쇼핑/기념품', 'tag-shop']
+  };
+  return map[type] || ['일정', 'tag-spot'];
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderDay(dayKey) {
+  const container = document.getElementById('tab-' + dayKey);
+  const day = tripData[dayKey];
+  let html = `
+    <div class="day-header">
+      <div>
+        <div class="day-title">${escapeHtml(day.label)}</div>
+        <div style="font-size:12px; color:var(--text-sub);">${escapeHtml(day.subtitle)}</div>
+      </div>
+      <button type="button" class="add-item-btn" data-action="add" data-day="${dayKey}">+ 일정 추가</button>
+    </div>
+  `;
+
+  day.items.forEach(function(item, idx) {
+    const [typeText, tagClass] = getTypeLabel(item.type);
+    const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery || item.title);
+    html += `
+      <div class="schedule-item type-${item.type}">
+        <div class="item-top">
+          <div>
+            <span class="time-badge">${escapeHtml(item.time)}</span>
+            <span class="type-tag ${tagClass}">${typeText}</span>
+          </div>
+          <div class="item-actions">
+            <button type="button" class="icon-btn" data-action="up" data-day="${dayKey}" data-idx="${idx}" title="위로">▲</button>
+            <button type="button" class="icon-btn" data-action="down" data-day="${dayKey}" data-idx="${idx}" title="아래로">▼</button>
+            <button type="button" class="icon-btn" data-action="edit" data-day="${dayKey}" data-idx="${idx}">수정</button>
+            <button type="button" class="icon-btn" data-action="delete" data-day="${dayKey}" data-idx="${idx}" style="color:#B8292F;">삭제</button>
+          </div>
+        </div>
+        <div class="place-title">
+          <span>${escapeHtml(item.title)}</span>
+          <a class="map-link" href="${mapUrl}" target="_blank" rel="noopener">📍 구글맵</a>
+        </div>
+        ${item.desc ? `<div class="item-desc">${escapeHtml(item.desc)}</div>` : ''}
+        ${item.detail ? `<div class="item-detail-box">${escapeHtml(item.detail)}</div>` : ''}
+        ${item.cost > 0 ? `<div class="cost-tag">💰 4인 예상 비용: HK$ ${Number(item.cost).toLocaleString()} (약 ${(Number(item.cost) * EXCHANGE_RATE).toLocaleString()}원)</div>` : ''}
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function renderSummaryAndBudget() {
+  const summaryBody = document.getElementById('summary-table-body');
+  const budgetBody = document.getElementById('budget-table-body');
+  let sHtml = '';
+  let bHtml = '';
+  let grandTotal = 0;
+
+  ['day1', 'day2', 'day3', 'day4'].forEach(function(dayKey, i) {
+    const day = tripData[dayKey];
+    const spots = day.items
+      .filter(function(x) { return x.type === 'spot' || x.type === 'shop'; })
+      .map(function(x) { return x.title.split('(')[0].trim(); });
+    const foods = day.items
+      .filter(function(x) { return x.type === 'food'; })
+      .map(function(x) { return x.title.replace(/.*:\s*/, '').split('(')[0].trim(); });
+    sHtml += `
+      <tr>
+        <td><b>${i + 1}일차</b><br><span style="font-size:11px; color:#666;">12/0${5+i}</span></td>
+        <td>${escapeHtml(spots.join(' → ')) || '-'}</td>
+        <td>${escapeHtml(foods.join(', ')) || '-'}</td>
+      </tr>
+    `;
+
+    day.items.forEach(function(item) {
+      if (item.cost && Number(item.cost) > 0) {
+        grandTotal += Number(item.cost);
+        bHtml += `
+          <tr>
+            <td>${i + 1}일차</td>
+            <td>${escapeHtml(item.title)}</td>
+            <td class="num">HK$ ${Number(item.cost).toLocaleString()}</td>
+          </tr>
+        `;
+      }
+    });
+  });
+
+  summaryBody.innerHTML = sHtml;
+  budgetBody.innerHTML = bHtml;
+  document.getElementById('total-hkd').textContent = 'HK$ ' + grandTotal.toLocaleString();
+  document.getElementById('total-krw').textContent = '약 ' + (grandTotal * EXCHANGE_RATE).toLocaleString() + '원 (환율 1 HKD = ' + EXCHANGE_RATE + '원 기준 · 일정 수정 시 자동 계산)';
+}
+
+function renderAll() {
+  ['day1', 'day2', 'day3', 'day4'].forEach(renderDay);
+  renderSummaryAndBudget();
+}
+
+function moveItem(dayKey, index, direction) {
+  const list = tripData[dayKey].items;
+  const target = index + direction;
+  if (target < 0 || target >= list.length) return;
+  const temp = list[index];
+  list[index] = list[target];
+  list[target] = temp;
+  saveToStorage();
+  renderAll();
+}
+
+function deleteItem(dayKey, index) {
+  if (confirm('이 일정을 삭제할까요?')) {
+    tripData[dayKey].items.splice(index, 1);
+    saveToStorage();
+    renderAll();
+  }
+}
+
+function openModal(dayKey, index) {
+  document.getElementById('edit-day').value = dayKey;
+  document.getElementById('edit-index').value = index;
+  if (index >= 0) {
+    const item = tripData[dayKey].items[index];
+    document.getElementById('modal-title').textContent = '일정 수정';
+    document.getElementById('field-time').value = item.time;
+    document.getElementById('field-type').value = item.type;
+    document.getElementById('field-title').value = item.title;
+    document.getElementById('field-map').value = item.mapQuery || '';
+    document.getElementById('field-desc').value = item.desc || '';
+    document.getElementById('field-detail').value = item.detail || '';
+    document.getElementById('field-cost').value = item.cost || 0;
+  } else {
+    document.getElementById('modal-title').textContent = '새 일정 추가';
+    document.getElementById('field-time').value = '';
+    document.getElementById('field-type').value = 'spot';
+    document.getElementById('field-title').value = '';
+    document.getElementById('field-map').value = '';
+    document.getElementById('field-desc').value = '';
+    document.getElementById('field-detail').value = '';
+    document.getElementById('field-cost').value = 0;
+  }
+  document.getElementById('edit-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('edit-modal').classList.remove('open');
+}
+
+function saveItem() {
+  const dayKey = document.getElementById('edit-day').value;
+  const index = Number(document.getElementById('edit-index').value);
+  const titleVal = document.getElementById('field-title').value.trim();
+  if (!titleVal) {
+    alert('장소명 또는 이동구간을 입력해주세요.');
+    return;
+  }
+  const newItem = {
+    time: document.getElementById('field-time').value.trim() || '시간 미정',
+    type: document.getElementById('field-type').value,
+    title: titleVal,
+    mapQuery: document.getElementById('field-map').value.trim() || titleVal + ' Hong Kong',
+    desc: document.getElementById('field-desc').value.trim(),
+    detail: document.getElementById('field-detail').value.trim(),
+    cost: Number(document.getElementById('field-cost').value) || 0
+  };
+  if (index >= 0) {
+    tripData[dayKey].items[index] = newItem;
+  } else {
+    tripData[dayKey].items.push(newItem);
+  }
+  saveToStorage();
+  closeModal();
+  renderAll();
+}
+
+// Event Listeners
+document.getElementById('nav-tabs').addEventListener('click', function(e) {
+  const btn = e.target.closest('.tab-btn');
+  if (btn) {
+    switchTab(btn.getAttribute('data-tab'));
+  }
+});
+
+document.querySelector('.container').addEventListener('click', function(e) {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.getAttribute('data-action');
+  const dayKey = btn.getAttribute('data-day');
+  const idx = Number(btn.getAttribute('data-idx'));
+  if (action === 'add') openModal(dayKey, -1);
+  else if (action === 'edit') openModal(dayKey, idx);
+  else if (action === 'delete') deleteItem(dayKey, idx);
+  else if (action === 'up') moveItem(dayKey, idx, -1);
+  else if (action === 'down') moveItem(dayKey, idx, 1);
+});
+
+document.getElementById('btn-reset').addEventListener('click', resetData);
+document.getElementById('btn-modal-cancel').addEventListener('click', closeModal);
+document.getElementById('btn-modal-save').addEventListener('click', saveItem);
+
+renderAll();
+</script>
+</body>
+</html>
